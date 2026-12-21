@@ -32,7 +32,7 @@ export function Avatar({ name, color, size = 40, square = false, uri }: AvatarPr
         overflow: "hidden",
       }}
     >
-      <Text style={{ fontSize: size * 0.4, fontFamily: "Inter_700Bold", color: "#1f0c05" }}>{letter}</Text>
+      <Text style={{ fontSize: size * 0.4, fontFamily: "PlusJakartaSans_700Bold", color: "#1f0c05" }}>{letter}</Text>
       {showPhoto ? (
         <Image
           source={{ uri }}

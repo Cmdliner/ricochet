@@ -1,104 +1,149 @@
-import Svg, { Circle, G, Path, Rect } from "react-native-svg";
+import { Ionicons } from "@expo/vector-icons";
+import { View } from "react-native";
+import { Gradient } from "@/components/ui/gradient";
+import { Text } from "@/components/ui/text";
+import { accentGradient, hubGradients, violetGradient } from "@/theme/gradients";
 import { useTheme } from "@/theme/theme-provider";
+import { At, Card, Face, Line, photos, Pill, Scene, Tile, Wave } from "./scene";
 
 type ArtProps = { width?: number };
 
-function Frame({ width, label, children }: ArtProps & { label: string; children: React.ReactNode }) {
+export function HubsArt({ width }: ArtProps) {
   return (
-    <Svg width={width} height={((width ?? 220) * 150) / 220} viewBox="0 0 220 150" accessibilityRole="image" accessibilityLabel={label}>
-      {children}
-    </Svg>
+    <Scene width={width} label="A community gathering in hubs">
+      <At x={36} y={38} rotate={-10}>
+        <Tile stops={hubGradients.sky} size={78} icon="musical-notes" />
+      </At>
+      <At x={188} y={26} rotate={9}>
+        <Tile stops={hubGradients.mint} size={70} icon="game-controller" />
+      </At>
+      <At x={102} y={58}>
+        <Tile stops={accentGradient} size={98} icon="people" />
+      </At>
+      <At x={46} y={134}>
+        <Face source={photos.mira} size={50} />
+      </At>
+      <At x={212} y={118}>
+        <Face source={photos.jonah} size={56} />
+      </At>
+      <At x={118} y={166}>
+        <Pill stops={violetGradient} icon="radio-button-on" label="12 online" />
+      </At>
+    </Scene>
   );
 }
 
-export function HubsArt({ width = 220 }: ArtProps) {
-  const { colors: c } = useTheme();
+export function ChatsArt({ width }: ArtProps) {
+  const { colors } = useTheme();
   return (
-    <Frame width={width} label="Hubs">
-      <Circle cx={110} cy={70} r={62} fill={c.raised} />
-      <Rect x={50} y={40} width={58} height={58} rx={19} fill={c.avatar.sky} />
-      <Rect x={112} y={30} width={54} height={54} rx={18} fill={c.avatar.mint} />
-      <Rect x={82} y={58} width={62} height={62} rx={20} fill={c.avatar.coral} stroke={c.canvas} strokeWidth={4} />
-      <Path d="M104 78 l-4 22 M118 78 l-4 22 M96 84 h28 M94 94 h28" stroke={c.accentInk} strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
-      <Rect x={40} y={128} width={60} height={16} rx={8} fill={c.surface} stroke={c.line} strokeWidth={1.5} />
-      <Rect x={108} y={128} width={72} height={16} rx={8} fill={c.accent} />
-      <Path d="M186 36 h10 M191 31 v10" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={30} cy={60} r={3} fill={c.muted} />
-    </Frame>
+    <Scene width={width} label="Two friends trading messages and voice notes">
+      <At x={18} y={30}>
+        <Face source={photos.dami} size={48} />
+      </At>
+      <At x={74} y={36}>
+        <Card width={156} style={{ borderBottomLeftRadius: 4, gap: 8, padding: 14 }}>
+          <Line width={118} />
+          <Line width={82} />
+        </Card>
+      </At>
+      <At x={66} y={114}>
+        <View style={{ borderRadius: 20, borderBottomRightRadius: 4, overflow: "hidden", flexDirection: "row", alignItems: "center", gap: 10, padding: 12 }}>
+          <Gradient stops={accentGradient} />
+          <View className="size-8 items-center justify-center rounded-full bg-white">
+            <Ionicons name="play" size={15} color="#e5537a" />
+          </View>
+          <Wave color="#ffffff" />
+          <Text className="font-sans-bold text-xs text-white">0:14</Text>
+        </View>
+      </At>
+      <At x={238} y={110}>
+        <Face source={photos.leo} size={48} />
+      </At>
+      <At x={232} y={16} rotate={8}>
+        <View style={{ borderRadius: 32, borderWidth: 3, borderColor: colors.surface }}>
+          <Face source={photos.noteA} size={58} />
+        </View>
+      </At>
+    </Scene>
   );
 }
 
-export function ChatsArt({ width = 220 }: ArtProps) {
-  const { colors: c } = useTheme();
-  const bars = [8, 14, 10, 18, 12, 7];
+function Note({ face, text, icon, stops }: { face: number; text: number; icon: keyof typeof Ionicons.glyphMap; stops: readonly [string, string] }) {
   return (
-    <Frame width={width} label="Chats">
-      <Circle cx={110} cy={72} r={62} fill={c.raised} />
-      <Rect x={34} y={34} width={104} height={38} rx={17} fill={c.surface} stroke={c.line} strokeWidth={2} />
-      <Rect x={50} y={48} width={56} height={6} rx={3} fill={c.line} />
-      <Rect x={50} y={58} width={36} height={6} rx={3} fill={c.line} />
-      <Rect x={84} y={82} width={104} height={38} rx={17} fill={c.accent} />
-      <Circle cx={104} cy={101} r={10} fill={c.accentInk} />
-      <Path d="M101 96 L109 101 L101 106 Z" fill={c.accent} />
-      <G>
-        {bars.map((h, i) => (
-          <Rect key={i} x={122 + i * 10} y={101 - h / 2} width={4} height={h} rx={2} fill={c.accentInk} opacity={i < 3 ? 1 : 0.4} />
-        ))}
-      </G>
-      <Circle cx={170} cy={44} r={24} fill={c.avatar.amber} stroke={c.accent} strokeWidth={3} />
-      <Path d="M165 36 L178 44 L165 52 Z" fill={c.accentInk} opacity={0.75} />
-      <Path d="M30 108 h10 M35 103 v10" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={196} cy={116} r={3} fill={c.muted} />
-    </Frame>
+    <Card width={224} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+      <Face source={face} size={38} />
+      <View style={{ flex: 1, gap: 7 }}>
+        <Line width={text} />
+        <Line width={text * 0.6} />
+      </View>
+      <View style={{ width: 28, height: 28, borderRadius: 14, overflow: "hidden", alignItems: "center", justifyContent: "center" }}>
+        <Gradient stops={stops} />
+        <Ionicons name={icon} size={14} color="#ffffff" />
+      </View>
+    </Card>
   );
 }
 
-export function ActivityArt({ width = 220 }: ArtProps) {
-  const { colors: c } = useTheme();
+export function ActivityArt({ width }: ArtProps) {
   return (
-    <Frame width={width} label="Activity">
-      <Circle cx={110} cy={74} r={62} fill={c.raised} />
-      <Path d="M76 98 V74 a34 34 0 0 1 68 0 v24 l8 12 H68 Z" fill={c.surface} stroke={c.line} strokeWidth={2.5} strokeLinejoin="round" />
-      <Path d="M96 118 a14 14 0 0 0 28 0" fill="none" stroke={c.line} strokeWidth={2.5} strokeLinecap="round" />
-      <Circle cx={110} cy={36} r={6} fill={c.line} />
-      <Circle cx={138} cy={50} r={13} fill={c.accent} stroke={c.canvas} strokeWidth={4} />
-      <Path d="M52 40 h12 M58 34 v12" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Path d="M168 98 h10 M173 93 v10" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={176} cy={34} r={3} fill={c.muted} />
-      <Circle cx={44} cy={110} r={3} fill={c.muted} />
-    </Frame>
+    <Scene width={width} label="Mentions, reactions and invites arriving">
+      <At x={24} y={18} rotate={-3}>
+        <Note face={photos.tola} text={110} icon="at" stops={violetGradient} />
+      </At>
+      <At x={52} y={74} rotate={2}>
+        <Note face={photos.jonah} text={96} icon="heart" stops={accentGradient} />
+      </At>
+      <At x={32} y={132} rotate={-1}>
+        <Note face={photos.mira} text={104} icon="mail-open" stops={hubGradients.mint} />
+      </At>
+    </Scene>
   );
 }
 
-export function SearchArt({ width = 200 }: ArtProps) {
-  const { colors: c } = useTheme();
+export function SearchArt({ width = 260 }: ArtProps) {
+  const { colors } = useTheme();
   return (
-    <Frame width={width} label="No matches">
-      <Circle cx={110} cy={74} r={62} fill={c.raised} />
-      <Rect x={58} y={44} width={78} height={14} rx={7} fill={c.surface} stroke={c.line} strokeWidth={1.5} />
-      <Rect x={58} y={66} width={56} height={14} rx={7} fill={c.surface} stroke={c.line} strokeWidth={1.5} />
-      <Rect x={58} y={88} width={68} height={14} rx={7} fill={c.surface} stroke={c.line} strokeWidth={1.5} />
-      <Circle cx={128} cy={78} r={26} fill={c.canvas} stroke={c.accent} strokeWidth={6} />
-      <Path d="M147 97 l20 20" stroke={c.accent} strokeWidth={8} strokeLinecap="round" />
-      <Path d="M120 72 l16 12 M136 72 l-16 12" stroke={c.muted} strokeWidth={3.5} strokeLinecap="round" />
-      <Path d="M40 36 h10 M45 31 v10" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={186} cy={50} r={3} fill={c.muted} />
-    </Frame>
+    <Scene width={width} label="Nothing matched">
+      <At x={58} y={44} style={{ opacity: 0.45 }}>
+        <Face source={photos.leo} size={54} />
+      </At>
+      <At x={196} y={34} style={{ opacity: 0.45 }}>
+        <Face source={photos.tola} size={46} />
+      </At>
+      <At x={188} y={128} style={{ opacity: 0.45 }}>
+        <Face source={photos.dami} size={42} />
+      </At>
+      <At x={96} y={46}>
+        <View style={{ width: 108, height: 108, borderRadius: 54, borderWidth: 8, borderColor: colors.ink, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" }}>
+          <Text className="font-display text-[40px] text-muted">?</Text>
+        </View>
+      </At>
+      <At x={186} y={146} rotate={-45}>
+        <View style={{ width: 14, height: 46, borderRadius: 7, overflow: "hidden" }}>
+          <Gradient stops={accentGradient} />
+        </View>
+      </At>
+    </Scene>
   );
 }
 
-export function PodsArt({ width = 220 }: ArtProps) {
-  const { colors: c } = useTheme();
+const SAMPLE_PODS = [
+  { name: "general", icon: "chatbubbles", stops: accentGradient, x: 34 },
+  { name: "events", icon: "calendar", stops: violetGradient, x: 62 },
+  { name: "photos", icon: "camera", stops: hubGradients.mint, x: 46 },
+] as const;
+
+export function PodsArt({ width }: ArtProps) {
   return (
-    <Frame width={width} label="No pods">
-      <Circle cx={110} cy={74} r={62} fill={c.raised} />
-      <Rect x={52} y={44} width={116} height={24} rx={12} fill={c.surface} stroke={c.line} strokeWidth={1.5} />
-      <Rect x={52} y={76} width={116} height={24} rx={12} fill={c.surface} stroke={c.line} strokeWidth={1.5} strokeDasharray="5 5" />
-      <Path d="M68 56 h12 M74 50 v12" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={128} cy={110} r={20} fill={c.accent} stroke={c.canvas} strokeWidth={4} />
-      <Path d="M121 110 h14 M128 103 v14" stroke={c.accentInk} strokeWidth={3.5} strokeLinecap="round" />
-      <Path d="M170 38 h10 M175 33 v10" stroke={c.muted} strokeWidth={3} strokeLinecap="round" />
-      <Circle cx={36} cy={96} r={3} fill={c.muted} />
-    </Frame>
+    <Scene width={width} label="Rooms for each topic">
+      {SAMPLE_PODS.map((pod, index) => (
+        <At key={pod.name} x={pod.x} y={26 + index * 54}>
+          <Card width={204} style={{ flexDirection: "row", alignItems: "center", gap: 10, padding: 8 }}>
+            <Tile stops={pod.stops} size={30} icon={pod.icon} />
+            <Text className="font-sans-bold text-[14px] text-ink"># {pod.name}</Text>
+          </Card>
+        </At>
+      ))}
+    </Scene>
   );
 }

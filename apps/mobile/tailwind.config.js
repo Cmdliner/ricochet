@@ -20,13 +20,13 @@ module.exports = {
       // Use font-sans for body text, font-sans-medium/semibold/bold for emphasis,
       // and font-display for headings.
       fontFamily: {
-        sans: ["Inter_400Regular"],
-        "sans-medium": ["Inter_500Medium"],
-        "sans-semibold": ["Inter_600SemiBold"],
-        "sans-bold": ["Inter_700Bold"],
-        display: ["InterTight_700Bold"],
-        "display-semibold": ["InterTight_600SemiBold"],
-        "display-black": ["InterTight_800ExtraBold"],
+        sans: ["PlusJakartaSans_400Regular"],
+        "sans-medium": ["PlusJakartaSans_500Medium"],
+        "sans-semibold": ["PlusJakartaSans_600SemiBold"],
+        "sans-bold": ["PlusJakartaSans_700Bold"],
+        display: ["PlusJakartaSans_800ExtraBold"],
+        "display-semibold": ["PlusJakartaSans_700Bold"],
+        "display-black": ["PlusJakartaSans_800ExtraBold"],
       },
       colors: {
         ...themed,

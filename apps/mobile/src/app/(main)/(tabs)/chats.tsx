@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useMemo, useState } from "react";
 import { Pressable, SectionList, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BrandBar } from "@/components/brand-bar";
+import { TabHeader } from "@/components/tab-header";
 import { ChatsArt, SearchArt } from "@/components/illustrations/empty-art";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Text } from "@/components/ui/text";
@@ -49,10 +49,7 @@ export default function Chats() {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-canvas">
-      <BrandBar />
-      <View className="px-5 pt-1">
-        <Text className="font-display text-[32px] tracking-tight text-ink">Chats</Text>
-      </View>
+      <TabHeader title="Chats" />
 
       <SectionList
         sections={nothingAtAll ? [] : sections}
@@ -68,8 +65,8 @@ export default function Chats() {
         contentContainerStyle={{ paddingHorizontal: 8, paddingBottom: 40 }}
         ListHeaderComponent={
           nothingAtAll ? undefined : (
-            <View className="px-3 pt-4">
-              <View className="h-12 flex-row items-center gap-3 rounded-2xl bg-raised px-4">
+            <View className="px-3 pt-2">
+              <View className="h-12 flex-row items-center gap-3 rounded-2xl border border-line/70 bg-surface px-4">
                 <Ionicons name="search" size={19} color={colors.muted} />
                 <TextInput
                   accessibilityLabel="Search chats"
