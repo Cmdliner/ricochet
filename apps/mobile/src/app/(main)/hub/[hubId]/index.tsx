@@ -53,7 +53,7 @@ export default function HubScreen() {
 
   const invite = () =>
     Share.share({
-      message: `Join ${hub.name} on Ricochet with the code ${hub.inviteCode}. https://ricochet.app/i/${hub.inviteCode}`,
+      message: `Join ${hub.name} on Ricochet with the code ${hub.inviteCode}. https://ricochet.adeyemiabiade.me/i/${hub.inviteCode}`,
     });
 
   function confirmLeave() {

@@ -19,7 +19,8 @@ export function AuthScreen({ art, title, subtitle, children, footer }: AuthScree
     <SafeAreaView className="flex-1 bg-canvas">
         <KeyboardAwareScrollView
           bottomOffset={64}
-          contentContainerClassName="flex-grow px-6 pt-10 pb-6"
+          // A style, not a className: NativeWind does not style the content of this third-party scroll view.
+          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingTop: 32, paddingBottom: 24 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

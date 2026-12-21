@@ -45,17 +45,15 @@ export const users = pgTable("users", {
   createdAt: createdAt(),
 });
 
-export const loginCodes = pgTable(
-  "login_codes",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    email: text("email").notNull(),
-    codeHash: text("code_hash").notNull(),
-    attempts: integer("attempts").notNull().default(0),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-    consumedAt: timestamp("consumed_at", { withTimezone: true }),
-    createdAt: createdAt(),
-  },
+export const loginCodes = pgTable("login_codes", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  email: text("email").notNull(),
+  codeHash: text("code_hash").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  consumedAt: timestamp("consumed_at", { withTimezone: true }),
+  createdAt: createdAt(),
+},
   (t) => [index("login_codes_by_email").on(t.email, t.createdAt)],
 );
 
@@ -87,33 +85,29 @@ export const hubs = pgTable("hubs", {
   createdAt: createdAt(),
 });
 
-export const hubMembers = pgTable(
-  "hub_members",
-  {
-    hubId: uuid("hub_id").notNull().references(() => hubs.id, { onDelete: "cascade" }),
-    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-    role: hubRole("role").notNull().default("member"),
-    joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
-  },
+export const hubMembers = pgTable("hub_members", {
+  hubId: uuid("hub_id").notNull().references(() => hubs.id, { onDelete: "cascade" }),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  role: hubRole("role").notNull().default("member"),
+  joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
+},
   (t) => [primaryKey({ columns: [t.hubId, t.userId] })],
 );
 
 /** A pod and a chat are the same table. `hub_id` is set for pods and empty for chats. */
-export const conversations = pgTable(
-  "conversations",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    type: conversationType("type").notNull(),
-    hubId: uuid("hub_id").references(() => hubs.id, { onDelete: "cascade" }),
-    name: text("name"),
-    category: text("category"),
-    description: text("description").notNull().default(""),
-    /** Private pods are only visible to the people listed in `participants`. */
-    isPrivate: boolean("is_private").notNull().default(false),
-    /** For one-to-one chats: the two user ids, sorted and joined. Makes "start a chat with Mira" safe to repeat and to race. */
-    dmKey: text("dm_key"),
-    createdAt: createdAt(),
-  },
+export const conversations = pgTable("conversations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  type: conversationType("type").notNull(),
+  hubId: uuid("hub_id").references(() => hubs.id, { onDelete: "cascade" }),
+  name: text("name"),
+  category: text("category"),
+  description: text("description").notNull().default(""),
+  /** Private pods are only visible to the people listed in `participants`. */
+  isPrivate: boolean("is_private").notNull().default(false),
+  /** For one-to-one chats: the two user ids, sorted and joined. Makes "start a chat with Mira" safe to repeat and to race. */
+  dmKey: text("dm_key"),
+  createdAt: createdAt(),
+},
   (t) => [
     // Two pods in the same hub cannot share a name. Chats have no name, so they are left out.
     uniqueIndex("pod_name_per_hub").on(t.hubId, t.name).where(sql`${t.type} = 'pod'`),

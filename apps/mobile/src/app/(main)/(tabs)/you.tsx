@@ -6,7 +6,9 @@ import { SUPPORT_EMAIL } from "@ricochet/shared";
 import { Linking, ScrollView, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BrandBar } from "@/components/brand-bar";
+import { TabHeader } from "@/components/tab-header";
+import { Gradient } from "@/components/ui/gradient";
+import { accentGradient } from "@/theme/gradients";
 import { Avatar } from "@/components/ui/avatar";
 import { HubAvatar } from "@/components/ui/hub-avatar";
 import { Button } from "@/components/ui/button";
@@ -80,12 +82,13 @@ export default function You() {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-canvas">
-      <BrandBar />
+      <TabHeader title="Profile" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-10">
         <Animated.View entering={FadeInDown.duration(380)}>
-          <View className="mx-4 mt-1 h-28 overflow-hidden rounded-[28px] bg-accent">
-            <View className="absolute -top-8 -right-6 size-32 rounded-full bg-accent-ink/10" />
-            <View className="absolute -bottom-10 left-24 size-24 rounded-full bg-white/15" />
+          <View className="mx-4 mt-1 h-28 overflow-hidden rounded-[28px]">
+            <Gradient stops={accentGradient} />
+            <View className="absolute -top-8 -right-6 size-32 rounded-full bg-white/10" />
+            <View className="absolute -bottom-10 left-24 size-24 rounded-full bg-white/10" />
           </View>
 
           <View className="-mt-12 px-6">

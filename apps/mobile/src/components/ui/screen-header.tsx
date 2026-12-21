@@ -14,7 +14,7 @@ type ScreenHeaderProps = {
 
 export function ScreenHeader({ title, subtitle, leading, actions, closeStyle = false }: ScreenHeaderProps) {
   return (
-    <View className="h-16 flex-row items-center gap-3 border-b border-line px-3">
+    <View className="min-h-[72px] flex-row items-center gap-3 border-b border-line/60 px-3 pt-2 pb-1">
       <IconButton
         icon={closeStyle ? "close" : "chevron-back"}
         label={closeStyle ? "Close" : "Back"}
@@ -23,7 +23,7 @@ export function ScreenHeader({ title, subtitle, leading, actions, closeStyle = f
       />
       {leading}
       <View className="flex-1">
-        <Text className="text-[17px] font-sans-semibold text-ink" numberOfLines={1}>
+        <Text className="text-[17px] font-sans-bold tracking-tight text-ink" numberOfLines={1}>
           {title}
         </Text>
         {subtitle ? (

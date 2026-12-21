@@ -104,7 +104,7 @@ export default function HubSettings() {
   const attempt = (work: () => Promise<unknown>) => work().catch((caught: unknown) => showError(caught));
 
   const share = (code: string) =>
-    Share.share({ message: `Join ${hub.name} on Ricochet with the code ${code}. https://ricochet.app/i/${code}` });
+    Share.share({ message: `Join ${hub.name} on Ricochet with the code ${code}. https://ricochet.adeyemiabiade.me/i/${code}` });
 
   function confirmNewCode() {
     if (!hub) return;

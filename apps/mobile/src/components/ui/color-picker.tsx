@@ -1,7 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
-import { colors as tokens, HUB_COLORS, type HubColor } from "@ricochet/shared";
+import { HUB_COLORS, type HubColor } from "@ricochet/shared";
 import { Pressable, View } from "react-native";
+import { hubGradients } from "@/theme/gradients";
 import { useTheme } from "@/theme/theme-provider";
+import { Gradient } from "./gradient";
 
 export function ColorPicker({ value, onChange }: { value: HubColor; onChange: (color: HubColor) => void }) {
   const { colors } = useTheme();
@@ -16,10 +18,13 @@ export function ColorPicker({ value, onChange }: { value: HubColor; onChange: (c
             accessibilityLabel={option}
             accessibilityState={{ selected }}
             onPress={() => onChange(option)}
-            style={{ backgroundColor: tokens.avatar[option], borderColor: selected ? colors.ink : "transparent" }}
-            className="size-12 items-center justify-center rounded-full border-[3px]"
+            style={{ borderColor: selected ? colors.ink : "transparent" }}
+            className="size-12 rounded-full border-[3px] p-0.5"
           >
-            {selected ? <Ionicons name="checkmark" size={22} color={tokens.accentInk} /> : null}
+            <View className="flex-1 items-center justify-center overflow-hidden rounded-full">
+              <Gradient stops={hubGradients[option]} />
+              {selected ? <Ionicons name="checkmark" size={20} color="#ffffff" /> : null}
+            </View>
           </Pressable>
         );
       })}

@@ -25,3 +25,8 @@ minimumReleaseAgeExclude:
 
 patchedDependencies:
   react-native-css-interop@0.2.7: patches/react-native-css-interop@0.2.7.patch
+
+# react-native-css-interop's babel plugin loads this by name without declaring it, so under pnpm's strict
+# layout a clean install (EAS) cannot find it and the JS bundle step fails.
+publicHoistPattern:
+  - "@babel/plugin-transform-react-jsx"

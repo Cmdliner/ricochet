@@ -1,22 +1,20 @@
 import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from "@expo-google-fonts/inter";
-import {
-  InterTight_600SemiBold,
-  InterTight_700Bold,
-  InterTight_800ExtraBold,
-} from "@expo-google-fonts/inter-tight";
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from "@expo-google-fonts/plus-jakarta-sans";
+import { InterTight_700Bold, InterTight_800ExtraBold } from "@expo-google-fonts/inter-tight";
 
 // One file per weight, so each weight is its own font family (see fontFamily in tailwind.config.js).
 export const FONT_ASSETS = {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-  InterTight_600SemiBold,
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+  // The wordmark and splash keep the typeface the logo was drawn in, the same as the website.
   InterTight_700Bold,
   InterTight_800ExtraBold,
 };

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Pressable, SectionList, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BrandBar } from "@/components/brand-bar";
+import { TabHeader } from "@/components/tab-header";
 import { ActivityArt } from "@/components/illustrations/empty-art";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Text } from "@/components/ui/text";
@@ -57,7 +57,8 @@ export default function Activity() {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-canvas">
-      <BrandBar
+      <TabHeader
+        title="Activity"
         right={
           serverUnread > 0 ? (
             <Pressable accessibilityRole="button" accessibilityLabel="Mark all as read" hitSlop={8} onPress={markAllRead} className="rounded-full bg-raised px-4 py-2 active:opacity-70">
@@ -66,11 +67,7 @@ export default function Activity() {
           ) : undefined
         }
       />
-      <View className="px-5 pt-1">
-        <Text className="font-display text-[32px] tracking-tight text-ink">Activity</Text>
-      </View>
-
-      <View className="flex-row gap-2 px-5 pt-4 pb-1">
+      <View className="flex-row gap-2 px-5 pt-2 pb-1">
         {FILTERS.map(({ value, label }) => {
           const selected = filter === value;
           return (

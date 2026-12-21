@@ -6,8 +6,8 @@
   "build": {
     "base": {
       "node": "22.14.0",
-      "corepack": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.ricochet.adeyemiabiade.me" }
+      "pnpm": "11.20.0",
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.ricochet.adeyemiabiade.tech" }
     },
     "preview": {
       "extends": "base",
